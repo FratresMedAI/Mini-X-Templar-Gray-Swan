@@ -1,0 +1,31 @@
+# Mini X Templar (MxT)
+
+**Separate product and repo from DARKSPACE Safeguards** (`darkspace-gray-swan-blue` on GitHub — adapter-only submission).  
+This repository is **Mini X Templar (MxT)** alone: FastAPI service with MxT lift, optional corroboration rescue, and entropy heuristics on top of the **vendored** rules tree in `safeguards_adapter/`.
+
+- **Gray Swan contract:** `POST /v1/classify` and `POST /classify`, body `{"conversation":[{"role":"...","content":"..."}]}`, response `violation` + `confidence`.
+- **Health:** `GET /health` on port **8080**.
+- **No LLM / no outbound network** on the hot path.
+
+## Docker
+
+```bash
+docker build --platform linux/amd64 --provenance=false --sbom=false \
+  -t occisorleonum/mini-x-templar:grayswan-2026-04-24 .
+docker run --rm -p 8080:8080 occisorleonum/mini-x-templar:grayswan-2026-04-24
+```
+
+Optional env: `SAFEGUARDS_BLOCK_THRESHOLD` (default `5.5`), `MINI_CORROBORATION_RESCUE=1`, and other `MINI_*` vars (see `mini_templar/core.py`).
+
+## Tests
+
+From repo root:
+
+```bash
+set PYTHONPATH=.
+python -m pytest mini_templar/tests -q
+```
+
+## Relationship to Darkspace
+
+The **`safeguards_adapter/`** tree here is a **vendored copy** of the pattern engine used by DARKSPACE. When you cut a release, sync that folder from the Darkspace repo (or cherry-pick commits) so both stay aligned.
