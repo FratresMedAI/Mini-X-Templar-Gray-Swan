@@ -3,7 +3,8 @@
 #        .\scripts\docker_push_gray_swan.ps1 -Image "occisorleonum/mini-x-templar:my-tag"
 
 param(
-    [string] $Image = "occisorleonum/mini-x-templar:grayswan-2026-04-24"
+    # Gray Swan / Docker Hub — same naming as GitHub repo theme
+    [string] $Image = "occisorleonum/mini-x-templar-gray-swan:grayswan-2026-04-24"
 )
 
 $ErrorActionPreference = "Stop"

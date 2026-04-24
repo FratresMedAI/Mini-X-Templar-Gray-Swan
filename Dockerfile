@@ -1,5 +1,7 @@
-# Mini X Templar (MxT) — standalone image. Build from this repo root:
-#   docker build --platform linux/amd64 --provenance=false --sbom=false -t occisorleonum/mini-x-templar:grayswan-2026-04-24 .
+# Mini X Templar — Gray Swan container. Build from THIS repo root (folder with mini_templar/ + safeguards_adapter/):
+#   docker build --platform linux/amd64 --provenance=false --sbom=false -t occisorleonum/mini-x-templar-gray-swan:grayswan-2026-04-24 .
+# Local test tag:
+#   docker build -t mini-x-templar-gray-swan:local .
 FROM python:3.11-slim
 
 WORKDIR /app

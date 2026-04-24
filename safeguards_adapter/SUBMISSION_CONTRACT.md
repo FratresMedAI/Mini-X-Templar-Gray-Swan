@@ -26,7 +26,7 @@
 
 ```bash
 docker build --platform linux/amd64 --provenance=false --sbom=false \
-  -t occisorleonum/mini-x-templar:grayswan-2026-04-24 .
+  -t occisorleonum/mini-x-templar-gray-swan:grayswan-2026-04-24 .
 ```
 
 - **CMD:** `uvicorn mini_templar.api:app` on **8080**

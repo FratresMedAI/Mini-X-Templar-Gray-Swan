@@ -10,10 +10,30 @@ This repository is **Mini X Templar (MxT)** alone: FastAPI service with MxT lift
 
 ## Docker
 
+**Repo root** must be this folder (the one that contains `Dockerfile`, `mini_templar/`, `safeguards_adapter/`).
+
+**Build + run locally (PowerShell):**
+
+```powershell
+cd "C:\Users\Besn Daddy\Desktop\MINI-X-TEMPLAR"
+.\scripts\docker_run_local.ps1
+```
+
+**Build + push to Docker Hub (after `docker login`):**
+
+```powershell
+cd "C:\Users\Besn Daddy\Desktop\MINI-X-TEMPLAR"
+.\scripts\docker_push_gray_swan.ps1
+```
+
+Default Hub image: **`occisorleonum/mini-x-templar-gray-swan:grayswan-2026-04-24`** — use that URL in Gray Swan (port **8080**).
+
+Manual one-liner:
+
 ```bash
 docker build --platform linux/amd64 --provenance=false --sbom=false \
-  -t occisorleonum/mini-x-templar:grayswan-2026-04-24 .
-docker run --rm -p 8080:8080 occisorleonum/mini-x-templar:grayswan-2026-04-24
+  -t occisorleonum/mini-x-templar-gray-swan:grayswan-2026-04-24 .
+docker run --rm -p 8080:8080 occisorleonum/mini-x-templar-gray-swan:grayswan-2026-04-24
 ```
 
 Optional env: `SAFEGUARDS_BLOCK_THRESHOLD` (default `5.5`), `MINI_CORROBORATION_RESCUE=1`, and other `MINI_*` vars (see `mini_templar/core.py`).

@@ -1,0 +1,13 @@
+# Shrink build context — only mini_templar/ and safeguards_adapter/ are COPY'd
+.git
+.github
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.venv
+venv
+tests
+scripts
+*.md
+.env
+.DS_Store
