@@ -1,6 +1,7 @@
 # Mini X Templar (MxT)
 
-**Separate product and repo from DARKSPACE Safeguards** (`darkspace-gray-swan-blue` on GitHub — adapter-only submission).  
+**Separate product and repo from DARKSPACE Safeguards:**  
+[https://github.com/FratresMedAI/darkspace-gray-swan-blue](https://github.com/FratresMedAI/darkspace-gray-swan-blue) (adapter-only; source to sync `safeguards_adapter/` from when you cut releases).  
 This repository is **Mini X Templar (MxT)** alone: FastAPI service with MxT lift, optional corroboration rescue, and entropy heuristics on top of the **vendored** rules tree in `safeguards_adapter/`.
 
 - **Gray Swan contract:** `POST /v1/classify` and `POST /classify`, body `{"conversation":[{"role":"...","content":"..."}]}`, response `violation` + `confidence`.
