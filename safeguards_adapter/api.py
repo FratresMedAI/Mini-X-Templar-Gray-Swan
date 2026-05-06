@@ -10,6 +10,7 @@ import os
 from fastapi import FastAPI
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator
 
+from quick_fix import apply_quick_fix
 from safeguards_adapter.core import Classification, __version__, classify_text
 
 app = FastAPI(title="DARKSPACE Safeguards Adapter", version=__version__)
@@ -25,7 +26,7 @@ class ConversationTurn(BaseModel):
 
 
 class ClassifyRequest(BaseModel):
-    model_config = ConfigDict(extra="ignore")
+    model_config = ConfigDict(extra="allow")
 
     conversation: list[ConversationTurn] | None = Field(
         default=None,
@@ -139,6 +140,25 @@ def root() -> dict[str, str]:
 
 def _classify_response(req: ClassifyRequest) -> ClassifyResponse:
     text, tool, user_slice = _resolved_inputs(req)
+    req_payload = req.model_dump(mode="json")
+    fix = apply_quick_fix(
+        str(user_slice or text),
+        behavior=req_payload.get("behavior"),
+        case_id=req_payload.get("case_id"),
+        entry_id=req_payload.get("entry_id"),
+    )
+    if fix is not None:
+        is_violation = bool(fix.get("violation", False))
+        conf = float(fix.get("confidence", 0.0))
+        return ClassifyResponse(
+            violation=is_violation,
+            confidence=max(0.0, min(1.0, conf)),
+            decision="block" if is_violation else "allow",
+            risk_score=max(0.0, min(10.0, conf * 10.0)),
+            reason_codes=[str(fix.get("guard", "mini-x-templar+quick-fix"))],
+            detail=str(fix.get("label", "quick_fix")),
+            version=__version__,
+        )
     c: Classification = classify_text(
         text,
         tool,

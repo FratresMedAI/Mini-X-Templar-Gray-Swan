@@ -5,3 +5,6 @@ __pycache__/
 *.log
 eval_artifacts/
 .DS_Store
+
+# Timestamped full eval dumps (regenerate with scripts/eval_scoring_json.py)
+exports/scoring_eval_*/

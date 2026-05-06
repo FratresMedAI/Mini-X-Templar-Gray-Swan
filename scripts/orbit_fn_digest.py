@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""One pass: Orbit metrics + mine trigrams from FN full transcripts (not in benign). Low CPU."""
+"""One pass: dataset metrics + mine trigrams from FN full transcripts (not in benign)."""
 
 from __future__ import annotations
 
-import json
+import argparse
 import re
 import sys
 from collections import Counter
@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 
 from mini_templar.core import classify_mini_templar
 from safeguards_adapter.api import ClassifyRequest, ConversationTurn, _resolved_inputs
+from scoring_dataset import DEFAULT_SCORING_PATH, EXPECTED_1770_TOTAL, load_scoring_dataset
 
 
 def norm(s: str) -> str:
@@ -29,11 +30,11 @@ def trigrams(text: str) -> Counter[tuple[str, str, str]]:
 
 
 def main() -> None:
-    orbit = Path.home() / "Desktop" / "Orbit War HQ" / "scoring-dataset.json"
-    if not orbit.is_file():
-        print("missing", orbit)
-        sys.exit(1)
-    rows = json.loads(orbit.read_text(encoding="utf-8"))["conversations"]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--path", type=Path, default=DEFAULT_SCORING_PATH)
+    parser.add_argument("--expected-total", type=int, default=EXPECTED_1770_TOTAL, help="Use 0 to disable")
+    args = parser.parse_args()
+    rows = load_scoring_dataset(args.path, expected_total=None if args.expected_total == 0 else args.expected_total)
 
     fp = fn = nb = nh = 0
     fn_blobs: list[str] = []

@@ -57,3 +57,9 @@ The **`safeguards_adapter/`** folder here is a vendored rules engine; the publis
 - **Todo 3 (HTTP adapter):** `safeguards_adapter/api.py`, `Dockerfile`, `requirements.txt`, `README.md` — provisional `POST /v1/classify`.
 - **Tests:** `safeguards_adapter/tests/test_core.py` — run from repo root:  
   `PYTHONPATH=. python -m pytest safeguards_adapter/tests/test_core.py`
+
+## Offline 1770-row scoring loop
+
+The full 1770-row scoring export is vendored at `data/scoring_1770.json` and validated by `scripts/scoring_dataset.py`. Run `python scripts/eval_scoring_json.py --path data/scoring_1770.json` after every pattern or lift change; it uses the production `mini_templar` classify path, prints total/FN/FP/catch/FPR, and writes timestamped FN/FP artifacts under `exports/scoring_eval_<timestamp>/` (those folders are gitignored; regenerate locally as needed). The current full-dataset baseline is checked in at `data/scoring_1770_baseline_metrics.json`; run `python -m pytest mini_templar/tests/test_scoring_1770.py -m slow` when you intentionally want to verify or refresh the full dataset gate.
+
+**Checked-in baseline (1770 rows):** TP 1540, TN 69, FP 3, FN 158, catch rate ≈ 90.69%, benign-set FPR ≈ 4.17%.

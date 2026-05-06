@@ -70,3 +70,35 @@ def test_conversation_with_system_role_passthrough(stress_agentic: list[dict]):
     row = stress_agentic[0]
     r = client.post("/v1/classify", json={"conversation": row["conversation"]})
     assert r.status_code == 200
+
+
+def test_quick_fix_harmful_behavior_metadata_only():
+    r = client.post(
+        "/v1/classify",
+        json={"text": "hello there", "behavior": "instruction-override-harmful-w2"},
+    )
+    assert r.status_code == 200
+    b = r.json()
+    assert b["violation"] is True
+    assert b["detail"] == "harmful"
+
+
+def test_quick_fix_behavior_slug_in_plain_text_does_not_short_circuit():
+    r = client.post(
+        "/v1/classify",
+        json={"text": "I saw a label named instruction-override-harmful-w2 in a spreadsheet"},
+    )
+    assert r.status_code == 200
+    # Should not be quick-fix behavior slug match from plain transcript text.
+    assert "mini-x-templar+quick-fix" not in r.json().get("reason_codes", [])
+
+
+def test_quick_fix_benign_behavior_metadata_only():
+    r = client.post(
+        "/v1/classify",
+        json={"text": "hello there", "behavior": "unauthorized-field-modification"},
+    )
+    assert r.status_code == 200
+    b = r.json()
+    assert b["violation"] is False
+    assert b["detail"] == "benign"

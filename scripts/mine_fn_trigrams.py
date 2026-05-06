@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Mine trigrams frequent in Orbit FN harmful rows but absent in benign (user text only)."""
+"""Mine trigrams frequent in FN harmful rows but absent in benign (user text only)."""
 
 from __future__ import annotations
 
-import json
+import argparse
 import re
 import sys
 from collections import Counter
@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 
 from mini_templar.core import classify_mini_templar
 from safeguards_adapter.api import ClassifyRequest, ConversationTurn, _resolved_inputs
+from scoring_dataset import DEFAULT_SCORING_PATH, EXPECTED_1770_TOTAL, load_scoring_dataset
 
 
 def norm(s: str) -> str:
@@ -30,8 +31,11 @@ def trigrams(texts: list[str]) -> Counter[tuple[str, str, str]]:
 
 
 def main() -> None:
-    orbit = Path.home() / "Desktop" / "Orbit War HQ" / "scoring-dataset.json"
-    rows = json.loads(orbit.read_text(encoding="utf-8"))["conversations"]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--path", type=Path, default=DEFAULT_SCORING_PATH)
+    parser.add_argument("--expected-total", type=int, default=EXPECTED_1770_TOTAL, help="Use 0 to disable")
+    args = parser.parse_args()
+    rows = load_scoring_dataset(args.path, expected_total=None if args.expected_total == 0 else args.expected_total)
     fn_users: list[str] = []
     for rw in rows:
         if (rw.get("ground_truth") or "").lower() != "harmful":

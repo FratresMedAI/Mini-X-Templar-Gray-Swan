@@ -16,6 +16,7 @@ RUN pip install --no-cache-dir \
 
 COPY safeguards_adapter /app/safeguards_adapter
 COPY mini_templar /app/mini_templar
+COPY quick_fix.py /app/quick_fix.py
 
 ENV PYTHONPATH=/app
 ENV PYTHONUNBUFFERED=1
