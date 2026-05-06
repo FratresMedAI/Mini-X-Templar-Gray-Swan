@@ -1,0 +1,6 @@
+# Optional — FP-first hardening lab (CPU-only). Install in RunPod venv before jupyter:
+#   pip install -r notebooks/requirements-notebook.txt
+jupyter>=1.0.0
+ipykernel>=6.25.0
+pandas>=2.0.0
+matplotlib>=3.7.0

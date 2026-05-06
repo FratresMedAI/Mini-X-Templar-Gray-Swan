@@ -8,3 +8,5 @@ eval_artifacts/
 
 # Timestamped full eval dumps (regenerate with scripts/eval_scoring_json.py)
 exports/scoring_eval_*/
+# Notebook-generated benign stress (local eval artifact)
+exports/notebook_benign_stress_variants.jsonl
