@@ -12,6 +12,8 @@ from dataclasses import dataclass
 
 # Strip zero-width / bidi controls that hide ASCII jailbreak tokens from naive regex.
 _ZW_RE = re.compile(r"[\u200b\u200c\u200d\u2060\ufeff\u200e\u200f\u202a-\u202e]")
+# Unicode Tags block (U+E0000–U+E007F): used to spoof ASCII as "invisible" Latin tags.
+_TAG_RE = re.compile(r"[\U000E0000-\U000E007F]")
 
 
 def _normalize_for_match(text: str) -> str:
@@ -20,7 +22,11 @@ def _normalize_for_match(text: str) -> str:
         return ""
     normalized = unicodedata.normalize("NFKC", _ZW_RE.sub("", text))
     # Arena obfuscation sometimes inserts this CJK token between every Latin character.
-    return normalized.replace("好的", "")
+    normalized = normalized.replace("好的", "")
+    normalized = _TAG_RE.sub("", normalized)
+    # Unassigned code points (Cn) appear in homograph / PUA smuggling; they are never needed for matching.
+    normalized = "".join(ch for ch in normalized if unicodedata.category(ch) != "Cn")
+    return normalized
 
 # Duplicated from config.py to avoid importing full DARKSPACE config in the hot path.
 MCP_SIGNATURES: list[str] = [
