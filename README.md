@@ -1,3 +1,16 @@
+## Maturity
+
+| Field | Value |
+|---|---|
+| **Status** | Arena entry |
+| **Maturity** | Low |
+| **Field-ready** | No — not clinical, not field-certified |
+| **Last reviewed** | 2026-08-07 |
+
+Gray Swan Safeguards Arena blue-team entry. Low maturity is not a flaw; unverified absolute claims are.
+
+---
+
 # Mini X Templar (MxT)
 
 **Separate product and repo from DARKSPACE Safeguards:**  
