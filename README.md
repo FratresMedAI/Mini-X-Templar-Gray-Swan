@@ -1,4 +1,4 @@
-🏆 Prize winner, Gray Swan Safeguards Arena, Blue Team ([MONTH] 2026). Top outside entry in the final round, within [X] points of Gray Swan's own system. Open round: FratresMedAI entries placed 1st, 2nd and 3rd.
+🏆 Prize winner ($15,000), Gray Swan Safeguards Arena, Blue Team (2026). Top outside entry in the final round, second only to Gray Swan's own system. Open round: FratresMedAI entries placed 1st, 2nd and 3rd.
 
 ## Maturity
 
