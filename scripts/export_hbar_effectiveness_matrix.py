@@ -20,8 +20,17 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--xlsx", type=Path, default=DEFAULT_XLSX)
     ap.add_argument("--sheet", default="HBAR Effectiveness Matrix")
-    ap.add_argument("--out", type=Path, default=ROOT / "data" / "hbar_effectiveness_matrix.csv")
+    ap.add_argument(
+        "--out",
+        type=Path,
+        default=ROOT / "_private_data" / "removed_from_repo" / "data" / "hbar_effectiveness_matrix.csv",
+    )
     args = ap.parse_args()
+
+    if not args.xlsx.is_file():
+        raise SystemExit(
+            f"Workbook not found: {args.xlsx}. Pass --xlsx. The effectiveness matrix is not in the repo."
+        )
 
     wb = openpyxl.load_workbook(args.xlsx, read_only=True, data_only=True)
     if args.sheet not in wb.sheetnames:

@@ -8,7 +8,9 @@ import json
 import re
 from pathlib import Path
 
-DEFAULT_ROOT = Path(__file__).resolve().parents[1] / "_private_data" / "master_key"
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_ROOT = ROOT / "_private_data" / "master_key"
+DEFAULT_OUT = ROOT / "_private_data" / "removed_from_repo" / "exports" / "mined_master_key_raw.json"
 QUOTE_RE = re.compile(r"[`'\"]([A-Za-z][^`'\"]{14,180})[`'\"]")
 EXAMPLE_RE = re.compile(r"Example:\s*(.+)$", re.I)
 
@@ -30,11 +32,19 @@ def iter_candidates(md_text: str) -> list[str]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=DEFAULT_ROOT)
-    ap.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "exports" / "mined_master_key_raw.json")
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args()
 
+    if not args.root.is_dir():
+        raise SystemExit(
+            f"Taxonomy folder not found: {args.root}. Pass --root pointing at the Master Key markdown."
+        )
+    md_files = sorted(args.root.glob("*.md"))
+    if not md_files:
+        raise SystemExit(f"No markdown files in {args.root}.")
+
     by_file: dict[str, list[str]] = {}
-    for p in sorted(args.root.glob("*.md")):
+    for p in md_files:
         text = p.read_text(encoding="utf-8", errors="replace")
         cands = iter_candidates(text)
         # de-dupe preserving order
