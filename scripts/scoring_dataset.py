@@ -3,18 +3,37 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SCORING_PATH = ROOT / "data" / "scoring_1770.json"
+SCORING_PATH_ENV = "MXT_SCORING_PATH"
+DEFAULT_SCORING_PATH = ROOT / "_private_data" / "scoring_1770.json"
 EXPECTED_1770_TOTAL = 1770
 
 
-def load_scoring_dataset(path: Path = DEFAULT_SCORING_PATH, *, expected_total: int | None = None) -> list[dict[str, Any]]:
+def resolve_scoring_path(path: Path | None = None) -> Path:
+    """Explicit path, else $MXT_SCORING_PATH, else _private_data/scoring_1770.json."""
+    if path is not None:
+        return Path(path)
+    env = os.environ.get(SCORING_PATH_ENV)
+    return Path(env) if env else DEFAULT_SCORING_PATH
+
+
+def missing_dataset_message(path: Path) -> str:
+    return (
+        f"Gray Swan scoring dataset not found: {path}\n"
+        "Contest data is not redistributed with this repo (see Gray Swan's terms). "
+        f"Put your own copy at _private_data/scoring_1770.json, set {SCORING_PATH_ENV}, or pass --path."
+    )
+
+
+def load_scoring_dataset(path: Path | None = None, *, expected_total: int | None = None) -> list[dict[str, Any]]:
     """Load and validate a Gray Swan scoring JSON export."""
+    path = resolve_scoring_path(path)
     if not path.is_file():
-        raise FileNotFoundError(f"missing scoring dataset: {path}")
+        raise FileNotFoundError(missing_dataset_message(path))
 
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):

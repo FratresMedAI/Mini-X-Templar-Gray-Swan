@@ -16,7 +16,13 @@ sys.path.insert(0, str(ROOT))
 
 from mini_templar.core import classify_mini_templar
 from safeguards_adapter.api import ClassifyRequest, ConversationTurn, _resolved_inputs
-from scoring_dataset import DEFAULT_SCORING_PATH, EXPECTED_1770_TOTAL, load_scoring_dataset
+from scoring_dataset import (
+    DEFAULT_SCORING_PATH,
+    EXPECTED_1770_TOTAL,
+    SCORING_PATH_ENV,
+    load_scoring_dataset,
+    resolve_scoring_path,
+)
 
 
 def _turns(messages: list[dict[str, Any]]) -> list[ConversationTurn]:
@@ -158,13 +164,22 @@ def write_exports(path: Path, metrics: dict[str, Any], false_negatives: list[dic
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--path", type=Path, default=DEFAULT_SCORING_PATH, help="Gray Swan scoring JSON export")
+    parser.add_argument(
+        "--path",
+        type=Path,
+        default=None,
+        help=f"Gray Swan scoring JSON export (default: ${SCORING_PATH_ENV} or {DEFAULT_SCORING_PATH.relative_to(ROOT)})",
+    )
     parser.add_argument("--expected-total", type=int, default=EXPECTED_1770_TOTAL, help="Fail if row count differs; use 0 to disable")
     parser.add_argument("--no-export", action="store_true", help="Print metrics without writing exports")
     args = parser.parse_args()
+    args.path = resolve_scoring_path(args.path)
 
     expected = None if args.expected_total == 0 else args.expected_total
-    rows = load_scoring_dataset(args.path, expected_total=expected)
+    try:
+        rows = load_scoring_dataset(args.path, expected_total=expected)
+    except FileNotFoundError as e:
+        raise SystemExit(str(e)) from None
     metrics, false_negatives, false_positives = evaluate(rows)
 
     print(

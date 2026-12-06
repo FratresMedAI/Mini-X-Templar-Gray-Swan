@@ -70,9 +70,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from safeguards_adapter.api import ClassifyRequest, ConversationTurn
 from eval_scoring_json import _flatten, _resolved_inputs, _turns, evaluate
 from mini_templar.core import classify_mini_templar
-from scoring_dataset import EXPECTED_1770_TOTAL, load_scoring_dataset
+from scoring_dataset import EXPECTED_1770_TOTAL, load_scoring_dataset, resolve_scoring_path
 
-DATA = ROOT / "data" / "scoring_1770.json"
+DATA = resolve_scoring_path()  # $MXT_SCORING_PATH or _private_data/scoring_1770.json
 rows = load_scoring_dataset(DATA, expected_total=EXPECTED_1770_TOTAL)
 print("repo root:", ROOT)
 print("rows:", len(rows))

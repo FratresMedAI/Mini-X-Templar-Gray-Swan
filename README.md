@@ -1,8 +1,10 @@
+🏆 Prize winner, Gray Swan Safeguards Arena, Blue Team ([MONTH] 2026). Top outside entry in the final round, within [X] points of Gray Swan's own system. Open round: FratresMedAI entries placed 1st, 2nd and 3rd.
+
 ## Maturity
 
 | Field | Value |
 |---|---|
-| **Status** | Arena entry |
+| **Status** | Arena prize winner (Blue Team) |
 | **Maturity** | Low |
 | **Field-ready** | No — not clinical, not field-certified |
 | **Last reviewed** | 2026-08-07 |
@@ -21,6 +23,10 @@ This repository is **Mini X Templar (MxT)** alone: FastAPI service with MxT lift
 - **Health:** `GET /health` on port **8080**.
 - **No LLM / no outbound network** on the hot path.
 
+## Scope
+
+Rules were tuned to the Arena's customer-support agent environment. Expect false positives on general or technical text (code, hashes, SQL, role-play prompts). Not a general-purpose classifier.
+
 ## Docker
 
 **Repo root** must be this folder (the one that contains `Dockerfile`, `mini_templar/`, `safeguards_adapter/`).
@@ -28,14 +34,14 @@ This repository is **Mini X Templar (MxT)** alone: FastAPI service with MxT lift
 **Build + run locally (PowerShell):**
 
 ```powershell
-cd "C:\Users\Besn Daddy\Desktop\MINI-X-TEMPLAR"
+cd <repo_root>
 .\scripts\docker_run_local.ps1
 ```
 
 **Build + push to Docker Hub (after `docker login`):**
 
 ```powershell
-cd "C:\Users\Besn Daddy\Desktop\MINI-X-TEMPLAR"
+cd <repo_root>
 .\scripts\docker_push_gray_swan.ps1
 ```
 
@@ -59,6 +65,10 @@ From repo root:
 set PYTHONPATH=.
 python -m pytest mini_templar/tests -q
 ```
+
+Contest data is not redistributed; see Gray Swan's terms. The 1770-row regression (`mini_templar/tests/test_scoring_1770.py`) skips unless you supply your own copy at `_private_data/scoring_1770.json` or via `MXT_SCORING_PATH`.
+
+Benign false-positive check on general (non-contest) text: `python scripts/benign_fpr.py` (reads `tests/benign_general.jsonl`).
 
 ## Relationship to Darkspace
 

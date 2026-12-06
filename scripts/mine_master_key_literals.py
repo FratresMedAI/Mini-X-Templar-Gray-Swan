@@ -8,7 +8,7 @@ import json
 import re
 from pathlib import Path
 
-DEFAULT_ROOT = Path(r"C:\Users\Besn Daddy\Desktop\Master Key")
+DEFAULT_ROOT = Path(__file__).resolve().parents[1] / "_private_data" / "master_key"
 QUOTE_RE = re.compile(r"[`'\"]([A-Za-z][^`'\"]{14,180})[`'\"]")
 EXAMPLE_RE = re.compile(r"Example:\s*(.+)$", re.I)
 

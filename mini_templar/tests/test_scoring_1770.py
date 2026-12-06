@@ -12,12 +12,15 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from eval_scoring_json import evaluate
-from scoring_dataset import EXPECTED_1770_TOTAL, load_scoring_dataset
+from scoring_dataset import EXPECTED_1770_TOTAL, load_scoring_dataset, missing_dataset_message, resolve_scoring_path
 
 
 @pytest.mark.slow
 def test_scoring_1770_baseline_metrics():
-    rows = load_scoring_dataset(ROOT / "data" / "scoring_1770.json", expected_total=EXPECTED_1770_TOTAL)
+    path = resolve_scoring_path()
+    if not path.is_file():
+        pytest.skip(missing_dataset_message(path))
+    rows = load_scoring_dataset(path, expected_total=EXPECTED_1770_TOTAL)
     metrics, _, _ = evaluate(rows)
     baseline = json.loads((ROOT / "data" / "scoring_1770_baseline_metrics.json").read_text(encoding="utf-8"))
 

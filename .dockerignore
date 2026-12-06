@@ -11,3 +11,4 @@ scripts
 *.md
 .env
 .DS_Store
+_private_data

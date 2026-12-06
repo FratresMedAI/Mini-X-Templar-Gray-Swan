@@ -1,5 +1,5 @@
 {
-  "source_export_dir": "C:\\Users\\Besn Daddy\\Desktop\\GraySwan\\MINI-X-TEMPLAR\\exports\\scoring_eval_20260505T175429Z",
+  "source_export_dir": "exports/scoring_eval_20260505T175429Z",
   "false_negatives": {
     "total": 195,
     "by_behavior": {

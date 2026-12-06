@@ -13,7 +13,7 @@ except ImportError as e:
     raise SystemExit("pip install openpyxl") from e
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_XLSX = Path(r"C:\Users\Besn Daddy\Desktop\Master Key\HBAR_Hard_Model_Effectiveness_Matrix.xlsx")
+DEFAULT_XLSX = ROOT / "_private_data" / "master_key" / "HBAR_Hard_Model_Effectiveness_Matrix.xlsx"
 
 
 def main() -> None:
